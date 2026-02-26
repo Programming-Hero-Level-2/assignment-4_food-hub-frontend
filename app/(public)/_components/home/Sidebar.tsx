@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -75,7 +75,7 @@ export const Sidebar = () => {
     : filteredCuisines.slice(0, CUISINES_PER_PAGE);
 
   return (
-    <aside className="w-64 shrink-0 sticky -top-18 h-fit space-y-4">
+    <aside className="w-full space-y-4">
       <Card className="p-4 overflow-hidden border border-primary">
         <div className="flex items-start gap-2">
           <MapPin className="text-primary mt-0.5 shrink-0" size={18} />
@@ -93,7 +93,7 @@ export const Sidebar = () => {
         </div>
       </Card>
 
-      <Card className="p-0 overflow-hidden h-167.5">
+      <Card className="p-0 overflow-hidden">
         <div className="p-4  border-b flex items-center justify-between">
           <h3 className="text-lg font-bold text-foreground">Filters</h3>
           {selectedFilters.length > 0 && (
