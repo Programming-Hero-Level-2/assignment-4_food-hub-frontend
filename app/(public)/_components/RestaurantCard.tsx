@@ -15,7 +15,10 @@ export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
   return (
     <Card className="overflow-hidden hover:shadow-lg gap-1 p-0 transition-shadow">
       <Link
-        href={ROUTES.CUSTOMER.RESTAURANT_DETAILS(restaurant.id)}
+        href={ROUTES.CUSTOMER.RESTAURANT_DETAILS(
+          restaurant.id,
+          restaurant.name.toLowerCase().replace(/\s+/g, '-'),
+        )}
         scroll={false}
         className="block"
       >
@@ -35,7 +38,13 @@ export default function RestaurantCard({ restaurant }: RestaurantCardProps) {
       </Link>
 
       <div className="p-2">
-        <Link href={ROUTES.CUSTOMER.RESTAURANT_DETAILS(restaurant.id)}>
+        <Link
+          href={ROUTES.CUSTOMER.RESTAURANT_DETAILS(
+            restaurant.id,
+            restaurant.name.toLowerCase().replace(/\s+/g, '-'),
+          )}
+          scroll={false}
+        >
           <h3 className="text-lg font-semibold text-foreground hover:text-primary cursor-pointer transition">
             {restaurant.name}
           </h3>
