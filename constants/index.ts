@@ -7,7 +7,7 @@ export const ROUTES = {
   CUSTOMER: {
     HOME: '/customer/home',
     RESTAURANTS: '/customer/restaurants',
-    RESTAURANT_DETAILS: (id: string) => `/restaurants/${id}`,
+    RESTAURANT_DETAILS: (id: string, slug: string) => `/restaurants/${id}/${slug}`,
     CART: '/customer/cart',
     CHECKOUT: '/customer/checkout',
     ORDERS: '/customer/orders',
