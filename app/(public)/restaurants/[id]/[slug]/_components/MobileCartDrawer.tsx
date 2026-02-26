@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -11,7 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { ShoppingCart, Plus, Minus } from 'lucide-react';
-import { useCart } from '../_context/CartContext';
+import { useCart } from '@/app/(public)/_context/CartContext';
 
 export const MobileCartDrawer = () => {
   const [open, setOpen] = useState(false);
@@ -51,8 +53,17 @@ export const MobileCartDrawer = () => {
 
         <div className="space-y-4">
           {items.map(({ meal, quantity }) => (
-            <div key={meal.id} className="flex justify-between items-center">
-              <div className="flex-1 min-w-0 pr-2">
+            <div key={meal.id} className="flex items-center gap-3">
+              {/* Thumbnail */}
+              <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-muted">
+                <Image
+                  src={meal.image}
+                  alt={meal.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="flex-1 min-w-0">
                 <p className="font-semibold text-sm truncate">{meal.name}</p>
                 <p className="text-primary font-semibold text-sm">
                   ৳{(meal.price * quantity).toFixed(2)}
@@ -103,11 +114,8 @@ export const MobileCartDrawer = () => {
           <span>৳{total.toFixed(2)}</span>
         </div>
 
-        <Button
-          className="w-full h-12 text-base rounded-xl"
-          onClick={() => setOpen(false)}
-        >
-          Checkout — ৳{total.toFixed(2)}
+        <Button className="w-full h-12 text-base rounded-xl" asChild>
+          <Link href="/checkout">Checkout — ৳{total.toFixed(2)}</Link>
         </Button>
       </SheetContent>
     </Sheet>
