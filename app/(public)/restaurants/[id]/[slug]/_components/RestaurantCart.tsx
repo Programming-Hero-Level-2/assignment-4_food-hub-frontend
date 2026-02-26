@@ -1,10 +1,12 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ShoppingCart, Plus, Minus } from 'lucide-react';
-import { useCart } from '../_context/CartContext';
+import { useCart } from '@/app/(public)/_context/CartContext';
 
 export const RestaurantCart = () => {
   const { items, subtotal, deliveryFee, total, updateQuantity } = useCart();
@@ -23,11 +25,17 @@ export const RestaurantCart = () => {
             <>
               <div className="space-y-4">
                 {items.map(({ meal, quantity }) => (
-                  <div
-                    key={meal.id}
-                    className="flex justify-between items-start"
-                  >
-                    <div className="flex-1 min-w-0 pr-2">
+                  <div key={meal.id} className="flex items-center gap-3">
+                    {/* Thumbnail */}
+                    <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-muted">
+                      <Image
+                        src={meal.image}
+                        alt={meal.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
                       <p className="font-semibold text-sm truncate">
                         {meal.name}
                       </p>
@@ -75,7 +83,9 @@ export const RestaurantCart = () => {
                 <span>Total</span>
                 <span>৳{total.toFixed(2)}</span>
               </div>
-              <Button className="w-full mt-6">Checkout</Button>
+              <Button className="w-full mt-6" asChild>
+                <Link href="/checkout">Checkout — ৳{total.toFixed(2)}</Link>
+              </Button>
             </>
           ) : (
             <div className="text-center text-muted-foreground py-8">

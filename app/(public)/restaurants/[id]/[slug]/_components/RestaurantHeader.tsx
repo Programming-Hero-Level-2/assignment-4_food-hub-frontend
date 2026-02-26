@@ -25,7 +25,7 @@ export const RestaurantHeader = ({ restaurantId }: RestaurantHeaderProps) => {
       </div>
       <div className="mt-4">
         <h1 className="text-4xl font-bold">{restaurant.name}</h1>
-        <p className="text-muted-foreground mt-2">{restaurant.cuisine}</p>
+        <p className="text-muted-foreground mt-2">{restaurant.cuisineType}</p>
         <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
           <div className="flex items-center gap-1">
             <Star className="w-4 h-4 text-primary" />

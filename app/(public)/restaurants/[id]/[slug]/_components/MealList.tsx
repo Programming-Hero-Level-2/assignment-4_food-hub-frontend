@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import type { Meal } from '@/types';
 import type { CategoryWithMeals } from '../_lib/restaurant.api';
-import { useCart } from '../_context/CartContext';
+import { useCart } from '@/app/(public)/_context/CartContext';
 
 const DISCOUNT = 0.1;
 
