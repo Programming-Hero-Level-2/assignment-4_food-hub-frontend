@@ -4,20 +4,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { ShoppingCart, Plus, Minus } from 'lucide-react';
-
-// Mock cart data for demonstration
-const MOCK_CART_ITEMS = [
-  { id: 1, name: 'Margherita Pizza', price: 12.99, quantity: 1 },
-  { id: 2, name: 'Spaghetti Carbonara', price: 15.5, quantity: 2 },
-];
+import { useCart } from '../_context/CartContext';
 
 export const RestaurantCart = () => {
-  const subtotal = MOCK_CART_ITEMS.reduce(
-    (acc, item) => acc + item.price * item.quantity,
-    0,
-  );
-  const deliveryFee = 2.5;
-  const total = subtotal + deliveryFee;
+  const { items, subtotal, deliveryFee, total, updateQuantity } = useCart();
 
   return (
     <div>
@@ -29,26 +19,40 @@ export const RestaurantCart = () => {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {MOCK_CART_ITEMS.length > 0 ? (
+          {items.length > 0 ? (
             <>
               <div className="space-y-4">
-                {MOCK_CART_ITEMS.map((item) => (
+                {items.map(({ meal, quantity }) => (
                   <div
-                    key={item.id}
+                    key={meal.id}
                     className="flex justify-between items-start"
                   >
-                    <div>
-                      <p className="font-semibold">{item.name}</p>
-                      <p className="text-primary font-semibold">
-                        ${(item.price * item.quantity).toFixed(2)}
+                    <div className="flex-1 min-w-0 pr-2">
+                      <p className="font-semibold text-sm truncate">
+                        {meal.name}
+                      </p>
+                      <p className="text-primary font-semibold text-sm">
+                        ৳{(meal.price * quantity).toFixed(2)}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Button variant="outline" size="icon" className="h-6 w-6">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-6 w-6"
+                        onClick={() => updateQuantity(meal.id, quantity - 1)}
+                      >
                         <Minus className="w-3 h-3" />
                       </Button>
-                      <span>{item.quantity}</span>
-                      <Button variant="outline" size="icon" className="h-6 w-6">
+                      <span className="text-sm w-4 text-center">
+                        {quantity}
+                      </span>
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        className="h-6 w-6"
+                        onClick={() => updateQuantity(meal.id, quantity + 1)}
+                      >
                         <Plus className="w-3 h-3" />
                       </Button>
                     </div>
@@ -59,17 +63,17 @@ export const RestaurantCart = () => {
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span>Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>৳{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Delivery Fee</span>
-                  <span>${deliveryFee.toFixed(2)}</span>
+                  <span>৳{deliveryFee.toFixed(2)}</span>
                 </div>
               </div>
               <Separator className="my-4" />
               <div className="flex justify-between font-bold text-lg">
                 <span>Total</span>
-                <span>${total.toFixed(2)}</span>
+                <span>৳{total.toFixed(2)}</span>
               </div>
               <Button className="w-full mt-6">Checkout</Button>
             </>

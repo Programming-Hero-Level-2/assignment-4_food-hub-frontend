@@ -1,19 +1,13 @@
-import { mockRestaurants } from '@/mock/mock-data';
+import type { Restaurant } from '@/types';
 import { Star, MapPin, Clock, ChevronRight, Bike } from 'lucide-react';
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
 
 type RestaurantBannerProps = {
-  restaurantId: string;
+  restaurant: Restaurant;
 };
 
-export const RestaurantBanner = ({ restaurantId }: RestaurantBannerProps) => {
-  const restaurant = mockRestaurants.find((r) => r.id === restaurantId);
-
-  if (!restaurant) {
-    return <div>Restaurant not found</div>;
-  }
-
+export const RestaurantBanner = ({ restaurant }: RestaurantBannerProps) => {
   return (
     <div className="mb-6">
       {/* Banner Image */}
@@ -21,9 +15,8 @@ export const RestaurantBanner = ({ restaurantId }: RestaurantBannerProps) => {
         <Image
           src={restaurant.image}
           alt={restaurant.name}
-          layout="fill"
-          objectFit="cover"
-          className="object-center"
+          fill
+          className="object-cover object-center"
         />
       </div>
 
@@ -38,8 +31,8 @@ export const RestaurantBanner = ({ restaurantId }: RestaurantBannerProps) => {
             <Image
               src={restaurant.image}
               alt={`${restaurant.name} logo`}
-              layout="fill"
-              objectFit="cover"
+              fill
+              className="object-cover"
             />
           </div>
         </div>
@@ -52,7 +45,7 @@ export const RestaurantBanner = ({ restaurantId }: RestaurantBannerProps) => {
 
         {/* Cuisine */}
         <p className="text-sm text-muted-foreground pl-5.5">
-          {restaurant.cuisine}
+          {restaurant.cuisineType}
         </p>
 
         {/* Delivery Info */}
