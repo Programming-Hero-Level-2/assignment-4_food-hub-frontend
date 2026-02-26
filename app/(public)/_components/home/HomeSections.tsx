@@ -60,7 +60,7 @@ const CUISINES = [
 
 export const CuisineSection = () => (
   <section className="mb-12">
-    <h2 className="text-2xl font-bold mb-6 text-foreground">
+    <h2 className="text-xl sm:text-2xl font-bold mb-6 text-foreground">
       Explore Cuisines
     </h2>
     <FoodHubCarousel
@@ -87,13 +87,13 @@ export const CuisineSection = () => (
 
 export const FeaturedRestaurantsSection = () => (
   <section className="mb-12">
-    <h2 className="text-2xl font-bold mb-6 text-foreground">
+    <h2 className="text-xl sm:text-2xl font-bold mb-6 text-foreground">
       Featured Restaurants
     </h2>
     <FoodHubCarousel
       items={mockRestaurants.slice(0, 8)}
       renderItem={(restaurant) => <RestaurantCard restaurant={restaurant} />}
-      itemClassName="basis-1/2 md:basis-1/3 lg:basis-1/4"
+      itemClassName="basis-1/2 sm:basis-1/2 lg:basis-1/3 xl:basis-1/4"
     />
   </section>
 );
