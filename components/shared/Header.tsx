@@ -1,10 +1,7 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart, LogOut, User, Search, ChevronDown } from 'lucide-react';
-import { Input } from '@/components/ui/input';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +10,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { ChevronDown, LogOut, ShoppingCart, User } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { SearchForm } from './SearchForm';
 
 export default function CustomerHeader() {
   const router = useRouter();
@@ -42,16 +42,7 @@ export default function CustomerHeader() {
 
         {/* Search Bar */}
         <div className="flex-1 max-w-xl hidden md:flex">
-          <div className="relative w-full">
-            <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-              size={20}
-            />
-            <Input
-              placeholder="Search for restaurants or dishes..."
-              className="pl-10 h-10"
-            />
-          </div>
+          <SearchForm className="w-full" onSearch={() => {}} />
         </div>
 
         {/* Right Section */}
@@ -71,7 +62,10 @@ export default function CustomerHeader() {
             <>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    className="flex items-center gap-2 hover:bg-transparent"
+                  >
                     <Avatar className="w-8 h-8">
                       <AvatarImage
                         src="https://github.com/shadcn.png"
@@ -89,16 +83,16 @@ export default function CustomerHeader() {
                     className=""
                     onClick={() => router.push('/profile')}
                   >
-                    <User className="mr-2 h-4 w-4" />
+                    <User className="mr-2 h-4 w-4 hover:text-white" />
                     <span>Profile</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => router.push('/orders')}>
-                    <ShoppingCart className="mr-2 h-4 w-4" />
+                    <ShoppingCart className="mr-2 h-4 w-4 hover:text-white" />
                     <span>My Orders</span>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
+                    <LogOut className="mr-2 h-4 w-4 hover:text-white" />
                     <span>Log out</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
