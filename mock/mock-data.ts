@@ -120,7 +120,7 @@ export const mockRestaurants: Restaurant[] = [
     minOrder: 15,
     isOpen: true,
   },
-   {
+  {
     id: 'rest-7',
     name: 'Sushi Supreme',
     description: 'Fresh sushi and Japanese delicacies',
@@ -264,7 +264,7 @@ export const mockRestaurants: Restaurant[] = [
     minOrder: 15,
     isOpen: true,
   },
-   {
+  {
     id: 'rest-16',
     name: 'Sushi Supreme',
     description: 'Fresh sushi and Japanese delicacies',
